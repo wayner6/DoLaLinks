@@ -13,6 +13,20 @@ const xoConfig = [
       },
     },
     rules: {
+      'import-x/extensions': 0,
+      'n/file-extension-in-import': 0,
+      'import-x/order': 0,
+      'logical-assignment-operators': 0,
+      'unicorn/prevent-abbreviations': 0,
+      'capitalized-comments': 0,
+      'prefer-destructuring': 0,
+      'new-cap': 0,
+    },
+  },
+  {
+    // xo only loads the @typescript-eslint plugin for TypeScript files
+    files: ['**/*.{ts,tsx}'],
+    rules: {
       '@typescript-eslint/naming-convention': [
         'error',
         {
@@ -32,17 +46,9 @@ const xoConfig = [
           format: ['PascalCase'],
         },
       ],
-      'import-x/extensions': 0,
-      'n/file-extension-in-import': 0,
-      'import-x/order': 0,
       '@typescript-eslint/unified-signatures': 0,
       '@typescript-eslint/prefer-nullish-coalescing': 0,
       '@typescript-eslint/prefer-optional-chain': 0,
-      'logical-assignment-operators': 0,
-      'unicorn/prevent-abbreviations': 0,
-      'capitalized-comments': 0,
-      'prefer-destructuring': 0,
-      'new-cap': 0,
       // temp
       '@typescript-eslint/no-unsafe-assignment': 0,
       '@typescript-eslint/no-unsafe-call': 0,
