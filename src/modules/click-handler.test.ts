@@ -108,12 +108,67 @@ describe('handleLinkClick', () => {
     expect(event.stopImmediatePropagation).not.toHaveBeenCalled()
   })
 
-  it('should stop propagation if target is _blank', () => {
+  it('should leave the original target=_blank links to the site', () => {
+    vi.mocked(deps.shouldOpenInNewTab).mockReturnValue(false)
     vi.mocked(utils.getAttribute).mockReturnValue('_blank')
+    target.href = 'https://example.com'
 
     handleLinkClick(event as unknown as MouseEvent, deps)
+    expect(event.stopImmediatePropagation).not.toHaveBeenCalled()
+    expect(event.stopPropagation).not.toHaveBeenCalled()
+  })
+
+  it('should open the original target=_blank links in background if enabled', () => {
+    const depsWithBg = { ...deps, enableBackground: true }
+    vi.mocked(depsWithBg.shouldOpenInNewTab).mockReturnValue(false)
+    vi.mocked(utils.getAttribute).mockReturnValue('_blank')
+    target.href = 'https://example.com'
+
+    handleLinkClick(event as unknown as MouseEvent, depsWithBg)
     expect(event.stopImmediatePropagation).toHaveBeenCalled()
-    expect(event.stopPropagation).toHaveBeenCalled()
+    expect(openInBackgroundTab).toHaveBeenCalledWith('https://example.com/')
+  })
+
+  it.each([undefined, '#', '#top', 'mailto:a@b.c'])(
+    'should leave target=_blank links with href %s to the site',
+    (href) => {
+      const depsWithBg = { ...deps, enableBackground: true }
+      vi.mocked(depsWithBg.shouldOpenInNewTab).mockReturnValue(false)
+      vi.mocked(utils.getAttribute).mockReturnValue('_blank')
+      if (href) target.setAttribute('href', href)
+
+      handleLinkClick(event as unknown as MouseEvent, depsWithBg)
+      expect(event.stopImmediatePropagation).not.toHaveBeenCalled()
+      expect(event.preventDefault).not.toHaveBeenCalled()
+      expect(openInBackgroundTab).not.toHaveBeenCalled()
+    }
+  )
+
+  it.each([
+    ['a button', 'Title <button class="t">Later</button>', true],
+    [
+      'an icon in a button',
+      'Title <button><svg class="t"></svg></button>',
+      true,
+    ],
+    ['a role=button', 'Title <i role="button" class="t">Like</i>', true],
+    ['a button over an image', '<img><button class="t"></button>', true],
+    [
+      'text beside a button',
+      '<b class="t">Title</b><button>Later</button>',
+      false,
+    ],
+    ['a button with all the text', '<button class="t">Go</button>', false],
+    ['an icon-only button', '<button class="t"><svg></svg></button>', false],
+  ])('should handle clicks on %s in a link', (_, html, leftToSite) => {
+    vi.mocked(deps.shouldOpenInNewTab).mockReturnValue(true)
+    target.innerHTML = html
+    event.target = target.querySelector('.t')
+
+    handleLinkClick(event as unknown as MouseEvent, deps)
+    expect(event.stopImmediatePropagation).toHaveBeenCalledTimes(
+      leftToSite ? 0 : 1
+    )
   })
 
   it('should open in background if enabled and shouldOpenInNewTab is true', () => {

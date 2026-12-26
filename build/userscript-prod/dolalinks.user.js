@@ -1756,6 +1756,46 @@
   var BLACKLIST_CLASSES = ["bili-watch-later"]
   var BLACKLIST_TEXT_REGEX =
     /稍后再看|已添加|Save to Watch later|Added|稍後觀看|已新增|陣間至睇/
+  var CONTROL_SELECTOR =
+    'button, input, select, textarea, label, summary, [role="button"], [role="checkbox"], [role="switch"], [role="menuitem"]'
+  var MEDIA_SELECTOR = "img, picture, video, canvas, svg"
+  var isNestedControl = (el, anchor) => {
+    var _a, _b
+    if (!el.matches(CONTROL_SELECTOR)) {
+      return false
+    }
+    return (
+      ((_a = el.textContent) == null ? void 0 : _a.trim()) !==
+        ((_b = anchor.textContent) == null ? void 0 : _b.trim()) ||
+      [...anchor.querySelectorAll(MEDIA_SELECTOR)].some(
+        (media) => !el.contains(media)
+      )
+    )
+  }
+  var isNestedControlClicked = (event, anchor) => {
+    var _a, _b, _c
+    let node =
+      (_b = (_a = event.composedPath) == null ? void 0 : _a.call(event)[0]) !=
+      null
+        ? _b
+        : event.target
+    while (node && node !== anchor) {
+      if (node instanceof Element && isNestedControl(node, anchor)) {
+        return true
+      }
+      node = (_c = node.parentNode) != null ? _c : void 0
+    }
+    return false
+  }
+  var hasNavigableUrl = (anchor) => {
+    var _a
+    return (
+      /^https?:/.test(anchor.href) &&
+      !((_a = anchor.getAttribute("href")) == null
+        ? void 0
+        : _a.trim().startsWith("#"))
+    )
+  }
   var isBlacklisted = (el) => {
     if (BLACKLIST_CLASSES.some((cls) => hasClass(el, cls))) {
       return true
@@ -1801,14 +1841,19 @@
       }
     }
     if (anchorElement) {
+      if (isNestedControlClicked(event, anchorElement)) {
+        return
+      }
       const shouldOpen = deps.shouldOpenInNewTab(anchorElement)
       if (shouldOpen) {
         setLinkTargetToBlank(anchorElement)
       }
       const isNewTab =
         shouldOpen ||
-        (!deps.enableOpenInternalLinksInCurrentTab &&
-          getAttribute(anchorElement, "target") === "_blank")
+        (deps.enableBackground &&
+          !deps.enableOpenInternalLinksInCurrentTab &&
+          getAttribute(anchorElement, "target") === "_blank" &&
+          hasNavigableUrl(anchorElement))
       if (isNewTab) {
         event.stopImmediatePropagation()
         event.stopPropagation()

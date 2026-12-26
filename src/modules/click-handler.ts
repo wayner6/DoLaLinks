@@ -15,6 +15,46 @@ const BLACKLIST_CLASSES = ['bili-watch-later']
 const BLACKLIST_TEXT_REGEX =
   /稍后再看|已添加|Save to Watch later|Added|稍後觀看|已新增|陣間至睇/
 
+const CONTROL_SELECTOR =
+  'button, input, select, textarea, label, summary, [role="button"], [role="checkbox"], [role="switch"], [role="menuitem"]'
+const MEDIA_SELECTOR = 'img, picture, video, canvas, svg'
+
+/**
+ * Whether the element is a control with its own action inside the link, such as
+ * a "watch later" button on a video card. A control that is the whole content of
+ * the link (`<a><button>Go</button></a>`) is just the link itself.
+ */
+const isNestedControl = (el: Element, anchor: Element) => {
+  if (!el.matches(CONTROL_SELECTOR)) {
+    return false
+  }
+
+  return (
+    el.textContent?.trim() !== anchor.textContent?.trim() ||
+    [...anchor.querySelectorAll(MEDIA_SELECTOR)].some(
+      (media) => !el.contains(media)
+    )
+  )
+}
+
+const isNestedControlClicked = (event: Event, anchor: Element) => {
+  let node = (event.composedPath?.()[0] ?? event.target) as Node | undefined
+  while (node && node !== anchor) {
+    if (node instanceof Element && isNestedControl(node, anchor)) {
+      return true
+    }
+
+    node = node.parentNode ?? undefined
+  }
+
+  return false
+}
+
+/** Links without a real URL only work through the site's own click handlers */
+const hasNavigableUrl = (anchor: HTMLAnchorElement) =>
+  /^https?:/.test(anchor.href) &&
+  !anchor.getAttribute('href')?.trim().startsWith('#')
+
 export const isBlacklisted = (el: HTMLElement) => {
   if (BLACKLIST_CLASSES.some((cls) => hasClass(el, cls))) {
     return true
@@ -72,6 +112,11 @@ export const handleLinkClick = (
   }
 
   if (anchorElement) {
+    // Let the site handle clicks on buttons inside the link
+    if (isNestedControlClicked(event, anchorElement)) {
+      return
+    }
+
     const shouldOpen = deps.shouldOpenInNewTab(
       anchorElement as HTMLAnchorElement
     )
@@ -80,10 +125,14 @@ export const handleLinkClick = (
     }
 
     // The target attribute might be from the original webpage source, not set by setLinkTargetToBlank above.
+    // Only take over these links to open them in the background. Otherwise the browser already opens a new tab,
+    // and the site may handle the click itself, e.g. to show a side panel.
     const isNewTab =
       shouldOpen ||
-      (!deps.enableOpenInternalLinksInCurrentTab &&
-        getAttribute(anchorElement, 'target') === '_blank')
+      (deps.enableBackground &&
+        !deps.enableOpenInternalLinksInCurrentTab &&
+        getAttribute(anchorElement, 'target') === '_blank' &&
+        hasNavigableUrl(anchorElement as HTMLAnchorElement))
 
     if (isNewTab) {
       // Stop the event from bubbling up to other handlers.
