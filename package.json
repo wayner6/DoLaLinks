@@ -1,19 +1,22 @@
 {
-  "name": "links-helper",
-  "displayName": "Links Helper",
-  "displayName:zh-CN": "链接助手",
+  "name": "dolalinks",
+  "displayName": "DoLaLinks",
+  "displayName:zh-CN": "DoLaLinks",
   "version": "0.14.3",
   "description": "Opens external and rule-matched internal links in new tabs. Converts text to hyperlinks, image links to <img> tags.",
   "description_userscript": "Open external links in a new tab, open internal links matching the specified rules in a new tab, convert text to hyperlinks, convert image links to image tags(<img>), parse Markdown style links and image tags, parse BBCode style links and image tags",
   "description_userscript:zh-CN": "支持所有网站在新标签页中打开第三方网站链接（外链），在新标签页中打开符合指定规则的本站链接，解析文本链接为超链接，微信公众号文本转可点击的超链接，图片链接转图片标签，解析 Markdown 格式链接与图片标签，解析 BBCode 格式链接与图片标签",
-  "author": "Pipecraft",
-  "namespace": "https://github.com/utags/links-helper",
-  "icon": "https://wsrv.nl/?w=128&h=128&url=https%3A%2F%2Fraw.githubusercontent.com%2Futags%2Flinks-helper%2Frefs%2Fheads%2Fmain%2Fassets%2Ficon.png",
+  "author": "wayner6",
+  "contributors": [
+    "Pipecraft (https://www.pipecraft.net)"
+  ],
+  "namespace": "https://github.com/wayner6/DoLaLinks",
+  "icon": "https://wsrv.nl/?w=128&h=128&url=https%3A%2F%2Fraw.githubusercontent.com%2Fwayner6%2FDoLaLinks%2Frefs%2Fheads%2Fmain%2Fassets%2Ficon.png",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/utags/links-helper/issues"
+    "url": "https://github.com/wayner6/DoLaLinks/issues"
   },
-  "homepage": "https://github.com/utags/links-helper#readme",
+  "homepage": "https://github.com/wayner6/DoLaLinks#readme",
   "scripts": {
     "p": "prettier --write .",
     "xo": "xo --verbose",
@@ -82,7 +85,7 @@
     ],
     "browser_specific_settings": {
       "gecko": {
-        "id": "{ac69131a-d037-4f45-a876-4baed5f47bb2}",
+        "id": "{25d370a5-8ed8-4968-a9fb-f0220516ef6c}",
         "data_collection_permissions": {
           "required": [
             "none"

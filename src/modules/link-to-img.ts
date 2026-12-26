@@ -354,7 +354,7 @@ export const proxyExistingImages = (flag: number) => {
       continue
     }
 
-    if (img.__links_helper_scaned === flag) {
+    if (img.__dolalinks_scaned === flag) {
       continue
     }
 
@@ -407,8 +407,8 @@ export const proxyExistingImages = (flag: number) => {
       }
     }
 
-    img.__links_helper_scaned = flag
-    orgImg.__links_helper_scaned = flag
+    img.__dolalinks_scaned = flag
+    orgImg.__dolalinks_scaned = flag
   }
 }
 
@@ -439,6 +439,6 @@ export const restoreProxiedImages = () => {
     }
 
     // Reset scan flag so it can be re-processed if needed (though we likely disabled proxy)
-    delete img.__links_helper_scaned
+    delete img.__dolalinks_scaned
   }
 }

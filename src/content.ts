@@ -47,7 +47,7 @@ import { extractCanonicalId, getBaseDomain } from './utils/index'
 declare global {
   // eslint-disable-next-line @typescript-eslint/consistent-type-definitions
   interface HTMLElement {
-    __links_helper_scaned?: number
+    __dolalinks_scaned?: number
   }
 }
 
@@ -84,7 +84,7 @@ const IMAGE_PROXY_BLACKLIST = [
   'image.baidu.com',
 ]
 
-const STORAGE_KEY_CSP_RESTRICTED = 'links-helper:csp-restricted'
+const STORAGE_KEY_CSP_RESTRICTED = 'dolalinks:csp-restricted'
 
 const isImageProxyBlacklisted = () =>
   IMAGE_PROXY_BLACKLIST.some(
@@ -97,7 +97,7 @@ const handleCspDetected = () => {
   }
 
   // console.warn(
-  //   '[Links Helper] CSP restriction detected for wsrv.nl. Disabling image proxy.'
+  //   '[DoLaLinks] CSP restriction detected for wsrv.nl. Disabling image proxy.'
   // )
   localStorage.setItem(STORAGE_KEY_CSP_RESTRICTED, 'true')
 
@@ -149,7 +149,7 @@ if (
   const runtime =
     (globalThis as any).chrome?.runtime ?? (globalThis as any).browser?.runtime
   runtime?.onMessage?.addListener((message: any) => {
-    if (message?.type === 'links-helper:show-settings') {
+    if (message?.type === 'dolalinks:show-settings') {
       void showSettings()
     }
   })
@@ -446,13 +446,13 @@ const scanAnchors = () => {
 
   let elementCount = 0
   for (const element of getAllAnchors()) {
-    if (element.__links_helper_scaned === cachedFlag) {
+    if (element.__dolalinks_scaned === cachedFlag) {
       continue
     }
 
     elementCount++
 
-    element.__links_helper_scaned = cachedFlag
+    element.__dolalinks_scaned = cachedFlag
     try {
       if (shouldOpenInNewTab(element)) {
         setLinkTargetToBlank(element)
@@ -498,18 +498,18 @@ async function main() {
   await initSettings(() => {
     const settingsTable = getSettingsTable()
     return {
-      id: 'links-helper',
+      id: 'dolalinks',
       title: i('settings.title'),
       footer: `
     <p>${i('settings.information')}</p>
     <p>
-    <a href="https://github.com/utags/links-helper/issues" target="_blank">
+    <a href="https://github.com/wayner6/DoLaLinks/issues" target="_blank">
     ${i('settings.report')}
     </a></p>
-    <p>Made with ❤️ by
-    <a href="https://www.pipecraft.net/" target="_blank">
-      Pipecraft
-    </a></p>`,
+    <p>Based on
+    <a href="https://github.com/utags/links-helper" target="_blank">
+      Links Helper
+    </a> by Pipecraft</p>`,
       settingsTable,
       availableLocales: getAvailableLocales(),
       async onValueChange() {
@@ -756,8 +756,8 @@ async function main() {
 }
 
 runWhenHeadExists(async () => {
-  if (doc.documentElement.dataset.linksHelper === undefined) {
-    doc.documentElement.dataset.linksHelper = ''
+  if (doc.documentElement.dataset.dolalinks === undefined) {
+    doc.documentElement.dataset.dolalinks = ''
     await main()
   }
 })

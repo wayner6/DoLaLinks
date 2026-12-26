@@ -8,7 +8,7 @@ function IndexPopup() {
         api.tabs.query({ active: true, currentWindow: true }, (tabs: any[]) => {
           const tabId = tabs?.[0]?.id
           if (tabId) {
-            api.tabs.sendMessage(tabId, { type: 'links-helper:show-settings' })
+            api.tabs.sendMessage(tabId, { type: 'dolalinks:show-settings' })
             try {
               window.close()
             } catch {}
@@ -42,10 +42,11 @@ function IndexPopup() {
         {i('popup.settings')}
       </button>
       <footer>
-        Made with ❤️ by{' '}
-        <a href="https://www.pipecraft.net/" target="_blank">
-          Pipecraft
-        </a>
+        Based on{' '}
+        <a href="https://github.com/utags/links-helper" target="_blank">
+          Links Helper
+        </a>{' '}
+        by Pipecraft
       </footer>
     </div>
   )

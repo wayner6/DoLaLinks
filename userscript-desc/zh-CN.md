@@ -1,4 +1,6 @@
-# 🔗 链接助手
+# 🔗 DoLaLinks
+
+> DoLaLinks 基于 Pipecraft 的 [Links Helper（链接助手）](https://github.com/utags/links-helper) v0.14.3 继续开发。
 
 支持所有网站在新标签页中打开第三方网站链接（外链），在新标签页中打开符合指定规则的本站链接，解析文本链接为超链接，微信公众号文本转可点击的超链接，图片链接转图片标签，解析 Markdown 格式链接与图片标签，解析 BBCode 格式链接与图片标签。
 
@@ -58,15 +60,13 @@
 
 ## 安装地址
 
-- Chrome: [Chrome Web Store](https://chromewebstore.google.com/detail/links-helper/lkgnmfiahabppglkjkggllokkiidikij)
-- Edge: [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/links-helper/ehoanikfmmcknoiofnnfnnloaclakpcj)
-- Firefox: [Firefox Addon Store](https://addons.mozilla.org/firefox/addon/links-helper/)
-- Userscript: [Greasy Fork](https://greasyfork.org/zh-CN/scripts/464541-links-helper) · [ScriptCat](https://scriptcat.org/zh-CN/script-show-page/4486) · [GitHub](https://github.com/utags/links-helper/raw/refs/heads/main/build/userscript-prod/links-helper.user.js)
+- Chrome / Edge / Firefox: [GitHub Releases](https://github.com/wayner6/DoLaLinks/releases)
+- Userscript: [GitHub](https://github.com/wayner6/DoLaLinks/raw/refs/heads/main/build/userscript-prod/dolalinks.user.js)
 
 ## About
 
-- Repository: [https://github.com/utags/links-helper](https://github.com/utags/links-helper)
-- Feedback: [https://github.com/utags/links-helper/issues](https://github.com/utags/links-helper/issues)
+- Repository: [https://github.com/wayner6/DoLaLinks](https://github.com/wayner6/DoLaLinks)
+- Feedback: [https://github.com/wayner6/DoLaLinks/issues](https://github.com/wayner6/DoLaLinks/issues)
 
 ## 更多实用脚本
 
@@ -216,7 +216,7 @@
 
 ## License
 
-Copyright (c) 2023-2026 [Pipecraft](https://www.pipecraft.net). Licensed under the [MIT License](https://github.com/utags/links-helper/blob/main/LICENSE).
+Copyright (c) 2023-2026 [Pipecraft](https://www.pipecraft.net), 2026 [wayner6](https://github.com/wayner6). Licensed under the [MIT License](https://github.com/wayner6/DoLaLinks/blob/main/LICENSE).
 
 ## >\_
 

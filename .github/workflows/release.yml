@@ -97,4 +97,4 @@ jobs:
           files: |
             ./build/chrome-mv3-prod.zip
             ./build/firefox-mv3-prod.zip
-            ./build/userscript-prod/links-helper.user.js
+            ./build/userscript-prod/dolalinks.user.js

@@ -1,14 +1,14 @@
 // ==UserScript==
-// @name                 🔗 Links Helper
-// @name:zh-CN           🔗 链接助手
-// @namespace            https://github.com/utags/links-helper
-// @homepageURL          https://github.com/utags/links-helper#readme
-// @supportURL           https://github.com/utags/links-helper/issues
+// @name                 🔗 DoLaLinks - staging
+// @name:zh-CN           🔗 DoLaLinks - staging
+// @namespace            https://github.com/wayner6/DoLaLinks
+// @homepageURL          https://github.com/wayner6/DoLaLinks#readme
+// @supportURL           https://github.com/wayner6/DoLaLinks/issues
 // @version              0.14.3
 // @description          Open external links in a new tab, open internal links matching the specified rules in a new tab, convert text to hyperlinks, convert image links to image tags(<img>), parse Markdown style links and image tags, parse BBCode style links and image tags
 // @description:zh-CN    支持所有网站在新标签页中打开第三方网站链接（外链），在新标签页中打开符合指定规则的本站链接，解析文本链接为超链接，微信公众号文本转可点击的超链接，图片链接转图片标签，解析 Markdown 格式链接与图片标签，解析 BBCode 格式链接与图片标签
-// @icon                 https://wsrv.nl/?w=128&h=128&url=https%3A%2F%2Fraw.githubusercontent.com%2Futags%2Flinks-helper%2Frefs%2Fheads%2Fmain%2Fassets%2Ficon.png
-// @author               Pipecraft
+// @icon                 https://wsrv.nl/?w=128&h=128&url=https%3A%2F%2Fraw.githubusercontent.com%2Fwayner6%2FDoLaLinks%2Frefs%2Fheads%2Fmain%2Fassets%2Ficon.png
+// @author               wayner6
 // @license              MIT
 // @match                https://*/*
 // @match                http://*/*
@@ -1644,7 +1644,7 @@
     "settings.convertLinksToImages": "Convert image links to image tags",
     "settings.eraseLinks": "Erase Links",
     "settings.restoreLinks": "Restore Links",
-    "settings.title": "\u{1F517} Links Helper",
+    "settings.title": "\u{1F517} DoLaLinks",
     "settings.reloadPageToApply": "Reload page to apply changes",
     "settings.information":
       "After changing the settings, reload the page to take effect",
@@ -1699,7 +1699,7 @@
     "settings.eraseLinks":
       "\u53BB\u9664\u6307\u5B9A\u533A\u57DF\u7684\u94FE\u63A5",
     "settings.restoreLinks": "\u6062\u590D\u53BB\u9664\u7684\u94FE\u63A5",
-    "settings.title": "\u{1F517} \u94FE\u63A5\u52A9\u624B",
+    "settings.title": "\u{1F517} DoLaLinks",
     "settings.reloadPageToApply":
       "\u91CD\u65B0\u52A0\u8F7D\u9875\u9762\u4EE5\u751F\u6548",
     "settings.information":
@@ -2189,7 +2189,7 @@
       if (!rawSrc) {
         continue
       }
-      if (img.__links_helper_scaned === flag) {
+      if (img.__dolalinks_scaned === flag) {
         continue
       }
       const src = img.src || rawSrc
@@ -2237,8 +2237,8 @@
           setAttribute(img, "srcset", proxiedSrcset)
         }
       }
-      img.__links_helper_scaned = flag
-      orgImg.__links_helper_scaned = flag
+      img.__dolalinks_scaned = flag
+      orgImg.__dolalinks_scaned = flag
     }
   }
   var restoreProxiedImages = () => {
@@ -2264,7 +2264,7 @@
         setAttribute(img, "srcset", rawSrcset)
         removeAttribute(img, "data-lh-srcset")
       }
-      delete img.__links_helper_scaned
+      delete img.__dolalinks_scaned
     }
   }
   var base = location.origin
@@ -2713,7 +2713,7 @@
     "discord.com",
     "image.baidu.com",
   ]
-  var STORAGE_KEY_CSP_RESTRICTED = "links-helper:csp-restricted"
+  var STORAGE_KEY_CSP_RESTRICTED = "dolalinks:csp-restricted"
   var isImageProxyBlacklisted = () =>
     IMAGE_PROXY_BLACKLIST.some(
       (domain) => hostname === domain || hostname.endsWith(".".concat(domain))
@@ -2752,7 +2752,7 @@
       : _d.addListener((message) => {
           if (
             (message == null ? void 0 : message.type) ===
-            "links-helper:show-settings"
+            "dolalinks:show-settings"
           ) {
             void showSettings2()
           }
@@ -3000,11 +3000,11 @@
     }
     let elementCount = 0
     for (const element of getAllAnchors()) {
-      if (element.__links_helper_scaned === cachedFlag) {
+      if (element.__dolalinks_scaned === cachedFlag) {
         continue
       }
       elementCount++
-      element.__links_helper_scaned = cachedFlag
+      element.__dolalinks_scaned = cachedFlag
       try {
         if (shouldOpenInNewTab2(element)) {
           setLinkTargetToBlank(element)
@@ -3039,16 +3039,16 @@
     await initSettings(() => {
       const settingsTable2 = getSettingsTable()
       return {
-        id: "links-helper",
+        id: "dolalinks",
         title: i2("settings.title"),
         footer: "\n    <p>"
           .concat(
             i2("settings.information"),
-            '</p>\n    <p>\n    <a href="https://github.com/utags/links-helper/issues" target="_blank">\n    '
+            '</p>\n    <p>\n    <a href="https://github.com/wayner6/DoLaLinks/issues" target="_blank">\n    '
           )
           .concat(
             i2("settings.report"),
-            '\n    </a></p>\n    <p>Made with \u2764\uFE0F by\n    <a href="https://www.pipecraft.net/" target="_blank">\n      Pipecraft\n    </a></p>'
+            '\n    </a></p>\n    <p>Based on\n    <a href="https://github.com/utags/links-helper" target="_blank">\n      Links Helper\n    </a> by Pipecraft</p>'
           ),
         settingsTable: settingsTable2,
         availableLocales: getAvailableLocales(),
@@ -3277,8 +3277,8 @@
     scanNodes()
   }
   runWhenHeadExists(async () => {
-    if (doc.documentElement.dataset.linksHelper === void 0) {
-      doc.documentElement.dataset.linksHelper = ""
+    if (doc.documentElement.dataset.dolalinks === void 0) {
+      doc.documentElement.dataset.dolalinks = ""
       await main()
     }
   })

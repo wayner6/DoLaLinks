@@ -49,7 +49,7 @@ imgur.com
   'settings.eraseLinks': '去除指定区域的链接',
   'settings.restoreLinks': '恢复去除的链接',
 
-  'settings.title': '🔗 链接助手',
+  'settings.title': '🔗 DoLaLinks',
   'settings.reloadPageToApply': '重新加载页面以生效',
   'settings.information': '更改设置后，重新加载页面即可生效',
   'settings.report': '反馈问题',

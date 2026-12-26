@@ -1,4 +1,6 @@
-# 🔗 Links Helper
+# 🔗 DoLaLinks
+
+> DoLaLinks is a fork of [Links Helper](https://github.com/utags/links-helper) by Pipecraft, based on v0.14.3.
 
 Open external links in a new tab, open internal links matching the specified rules in a new tab, convert text to hyperlinks, convert image links to image tags(`<img>`), parse Markdown style links and image tags, parse BBCode style links and image tags.
 
@@ -27,10 +29,8 @@ Support all sites includes Google search, Youtube, GitHub, Greasy Fork etc.
 
 ## Installation
 
-- Chrome: [Chrome Web Store](https://chromewebstore.google.com/detail/links-helper/lkgnmfiahabppglkjkggllokkiidikij)
-- Edge: [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/links-helper/ehoanikfmmcknoiofnnfnnloaclakpcj)
-- Firefox: [Firefox Addon Store](https://addons.mozilla.org/firefox/addon/links-helper/)
-- Userscript: [Greasy Fork](https://greasyfork.org/scripts/464541-links-helper) · [ScriptCat](https://scriptcat.org/script-show-page/4486) · [GitHub](https://github.com/utags/links-helper/raw/refs/heads/main/build/userscript-prod/links-helper.user.js)
+- Chrome / Edge / Firefox: [GitHub Releases](https://github.com/wayner6/DoLaLinks/releases)
+- Userscript: [GitHub](https://github.com/wayner6/DoLaLinks/raw/refs/heads/main/build/userscript-prod/dolalinks.user.js)
 - [Manually install browser extensions](manual-installation.md)
 
 ## More Useful Scripts
@@ -77,7 +77,7 @@ Support all sites includes Google search, Youtube, GitHub, Greasy Fork etc.
 
 ## License
 
-Copyright (c) 2023-2026 [Pipecraft](https://www.pipecraft.net). Licensed under the [MIT License](LICENSE).
+Copyright (c) 2023-2026 [Pipecraft](https://www.pipecraft.net), 2026 [wayner6](https://github.com/wayner6). Licensed under the [MIT License](LICENSE).
 
 ## >\_
 

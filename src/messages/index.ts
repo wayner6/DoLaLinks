@@ -7,7 +7,7 @@ export const availableLocales = /** @type {const} */ ['en', 'zh']
 
 initAvailableLocales(availableLocales)
 
-// console.log("[links-helper] prefferedLocale:", getPrefferedLocale())
+// console.log("[dolalinks] prefferedLocale:", getPrefferedLocale())
 export const localeMap = {
   zh: messagesZh,
   'zh-cn': messagesZh,
@@ -18,7 +18,7 @@ export const localeMap = {
 export let i = initI18n(localeMap, getPrefferedLocale())
 
 export function resetI18n(locale?: string) {
-  // console.log("[links-helper] prefferedLocale:", getPrefferedLocale(), "locale:", locale)
+  // console.log("[dolalinks] prefferedLocale:", getPrefferedLocale(), "locale:", locale)
   i = initI18n(localeMap, locale || getPrefferedLocale())
 }
 
